@@ -1,6 +1,6 @@
 {
   "benchmark_id": "NADI-X2026-LOCKED-V1",
-  "generated_utc": "2026-11-21T06:45:35.599755+00:00",
+  "generated_utc": "2026-11-22T09:50:00.867017+00:00",
   "events_attempted": 2,
   "events_evaluated": 2,
   "nonempty_events_evaluated": 1,
@@ -21,10 +21,10 @@
   "equivalent_within_margin": true,
   "superiority_supported": false,
   "gate": "PASS",
-  "config_sha256": "663B14D9CE03FC5D0DC50C455130BD17382C700F0D996E015F1A40B7AF0CC7C2",
+  "config_sha256": "ACBB27EF9D3AF1226E0A550EEE796F699632160551BF561BFB27F0587E297D3D",
   "event_table_sha256": "9F19B64317BDE6C7EE631FA37249DBF8FF229E7869075E73236429C40C2060FC",
   "aggregate_sha256": "E832614AB33BFA2D024CBBDACF9D238786B3259B786A15AE4BC3E9AE6E2C8950",
-  "information_contract": "All policies receive the same calibrated risk interval, candidate nodes, reach ensemble, consequence weights, cutoff and budget. Only adaptive_sdaif receives results after\u00e2\u20ac\u201dnot before\u00e2\u20ac\u201deach selected test.",
+  "information_contract": "All policies receive the same calibrated risk interval, candidate nodes, reach ensemble, consequence weights, cutoff and budget. Only adaptive_sdaif receives results after\u2014not before\u2014each selected test.",
   "claim_boundary": "Constructed E. coli-referenced risk plus public benchmark hydraulics; no field or municipal validation.",
   "negative_result_rule": "No superiority claim unless the paired 95% interval is above zero; equivalence is reported separately.",
   "certificate_boundary": "Initial next-test regret bound only, conditional on enumerated scenarios and risk interval; not a biological or real-world safety certificate."

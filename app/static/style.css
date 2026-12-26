@@ -1,2 +1,808 @@
-:root{--ink:#092b35;--muted:#58717a;--aqua:#0fb8a9;--blue:#1769e0;--red:#e65043;--paper:#f2f7f5;--card:#fff;--line:#d9e6e2}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}header{display:flex;justify-content:space-between;align-items:end;padding:30px 5vw 24px;background:#083b47;color:#fff}h1{font-size:clamp(28px,4vw,52px);line-height:1.02;margin:8px 0 0;max-width:850px}h2{margin:8px 0 14px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;color:#57dacd}.status{display:flex;gap:9px;align-items:center;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;background:#53df8c;box-shadow:0 0 0 5px #53df8c22}main{max-width:1200px;margin:auto;padding:24px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 22px #092b3508}.controls{display:flex;gap:18px;align-items:end;margin-bottom:18px}.controls label{display:grid;gap:6px;color:var(--muted);font-size:13px}.controls input{padding:10px;border:1px solid var(--line);border-radius:8px;width:150px}button{border:0;background:var(--blue);color:#fff;font-weight:750;padding:12px 18px;border-radius:9px;cursor:pointer}.secondary{background:#e9f0ef;color:var(--ink)}.hero-grid,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}.metric{display:flex;align-items:baseline;gap:12px;margin:15px 0}.metric strong{font-size:54px}.metric small{color:var(--muted)}.interval{height:13px;border-radius:20px;background:#e5ecea;overflow:hidden}.interval div{height:100%;background:linear-gradient(90deg,var(--aqua),var(--blue))}.boundary{font-size:13px;color:var(--muted);line-height:1.45}.badges{display:flex;gap:8px;flex-wrap:wrap}.badges span,.evidence span{padding:7px 10px;border-radius:20px;background:#e9f4f2;font-size:12px;font-weight:700}.section-head{display:flex;justify-content:space-between}.label{padding:7px 10px;border-radius:7px;font-size:11px;font-weight:850}.simulated{background:#fff0d6;color:#8a5800}.nodes{display:flex;gap:10px;flex-wrap:wrap}.node{min-width:80px;padding:12px;border-radius:12px;background:#edf6f4;border-bottom:5px solid var(--aqua)}.node strong,.node small{display:block}.node small{color:var(--muted);margin-top:4px}.two-col{margin-top:18px}ol{padding-left:22px}li{padding:8px 0;border-bottom:1px solid var(--line)}.evidence{margin-top:18px}.evidence #labels{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}@media(max-width:760px){header{align-items:start;gap:20px;flex-direction:column}.hero-grid,.two-col{grid-template-columns:1fr}.controls{align-items:stretch;flex-direction:column}.controls input{width:100%}}
+/* ==========================================================================
+   MUNICIPAL WATER SAFETY AUTHORITY DECISION SUPPORT PORTAL
+   Design System: Government & Utility Enterprise Grade (Xylem Vue / UK Gov / US EPA)
+   Characteristics: High contrast, functional cartography, structured work orders, zero visual clutter.
+   ========================================================================== */
 
+:root {
+  --gov-navy: #0f172a;
+  --gov-navy-light: #1e293b;
+  --gov-slate: #334155;
+  --gov-blue: #0284c7;
+  --gov-blue-dark: #0369a1;
+  --gov-blue-light: #e0f2fe;
+  
+  --status-red: #dc2626;
+  --status-red-bg: #fef2f2;
+  --status-red-border: #fecaca;
+  
+  --status-amber: #d97706;
+  --status-amber-bg: #fffbeb;
+  --status-amber-border: #fde68a;
+  
+  --status-green: #059669;
+  --status-green-bg: #ecfdf5;
+  --status-green-border: #a7f3d0;
+
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --border-card: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 0. Official Government Security Classification Strip */
+.gov-classification-strip {
+  background: #000000;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 28px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 1. Official Header & Authority Seal */
+.authority-header {
+  background: var(--gov-navy);
+  color: #fff;
+  border-bottom: 3px solid var(--gov-blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.authority-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.authority-seal {
+  width: 40px;
+  height: 40px;
+  background: var(--gov-blue);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: -0.05em;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.authority-titles h1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.authority-titles p {
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+}
+
+.authority-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge-alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.alert-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* 2. Official Tab Navigation Bar */
+.nav-bar {
+  display: flex;
+  padding: 0 28px;
+  background: var(--gov-navy-light);
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.nav-item:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-item.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom-color: #38bdf8;
+}
+
+.nav-badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+
+/* 3. Main Operational Content Container */
+.main-viewport {
+  max-width: 1560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 28px;
+  flex: 1;
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Common Structural Cards & Components */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-card);
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* 5. TAB 1: DISTRICT SURVEILLANCE & REAL GIS MAP */
+.map-cockpit {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  height: 640px;
+}
+
+.map-container {
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+  position: relative;
+}
+
+#leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.map-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 60px;
+  z-index: 500;
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Hydraulic Dispersion Timeline Scrubber */
+.timeline-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.timeline-play-btn {
+  background: var(--gov-blue);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.timeline-play-btn:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+}
+
+.timeline-slider-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.time-range {
+  flex: 1;
+  cursor: pointer;
+  accent-color: #38bdf8;
+  height: 6px;
+}
+
+.timeline-display {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.telemetry-chart-box {
+  background: #0f172a;
+  border-radius: 6px;
+  padding: 12px;
+  color: #f8fafc;
+  margin-top: 8px;
+  border: 1px solid #1e293b;
+}
+
+.telemetry-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sparkline-svg {
+  width: 100%;
+  height: 52px;
+  overflow: visible;
+}
+
+/* Cartographic Grid Coordinate Readout */
+.carto-coords-strip {
+  position: absolute;
+  bottom: 64px;
+  right: 14px;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(4px);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sensor-chip {
+  background: #f8fafc;
+  border: 1px solid var(--border-card);
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.sensor-chip-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.sensor-chip-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  margin-top: 2px;
+}
+
+.official-signature-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.toggle-checkbox {
+  appearance: none;
+  width: 32px;
+  height: 18px;
+  background: #cbd5e1;
+  border-radius: 10px;
+  position: relative;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-checkbox:checked {
+  background: var(--gov-blue);
+}
+
+.toggle-checkbox::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+}
+
+.toggle-checkbox:checked::before {
+  transform: translateX(14px);
+}
+
+/* Map Dossier Drawer */
+.map-dossier {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dossier-header {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.dossier-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gov-navy);
+}
+
+.dossier-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.stat-label {
+  color: var(--text-muted);
+}
+
+.stat-val {
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* 6. TAB 2: FIELD SAMPLING WORK ORDERS */
+.work-order-sheet {
+  background: #fff;
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.wo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--gov-slate);
+}
+
+.wo-number {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gov-navy);
+}
+
+.wo-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-card);
+}
+
+.wo-meta-item label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wo-meta-item div {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  margin-top: 2px;
+}
+
+/* Priority Stops Roster */
+.stops-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stop-card {
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 50px 1fr 180px 160px;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.stop-card:hover {
+  border-color: var(--gov-blue);
+}
+
+.stop-card.stop-rank-1 {
+  border-left: 4px solid var(--status-red);
+}
+
+.stop-card.stop-rank-2 {
+  border-left: 4px solid var(--status-amber);
+}
+
+.stop-card.stop-rank-3 {
+  border-left: 4px solid var(--status-amber);
+}
+
+.stop-num {
+  font-size: 18px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--gov-slate);
+  text-align: center;
+}
+
+.stop-details h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gov-navy);
+}
+
+.stop-details p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stop-protocol {
+  font-size: 12px;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  color: var(--gov-slate);
+}
+
+.stop-status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pill-pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.pill-hazard {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border: 1px solid var(--status-red-border);
+}
+
+.pill-clean {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border: 1px solid var(--status-green-border);
+}
+
+/* Action Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--gov-blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--gov-blue-dark);
+}
+
+.btn-danger {
+  background: var(--status-red);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  color: var(--gov-slate);
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+}
+
+/* 7. TAB 3: EMERGENCY SOPS & ADVISORIES */
+.advisory-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.official-notice-box {
+  background: #fff;
+  border: 2px solid #fca5a5;
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+}
+
+.notice-banner {
+  background: var(--status-red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.notice-body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #fef2f2;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px dashed #f87171;
+  font-family: var(--font-mono);
+  white-space: pre-line;
+}
+
+/* 8. TAB 4: COMPLIANCE & AUDIT TRAIL */
+.audit-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.audit-kpi-card {
+  background: #fff;
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 18px;
+  border-top: 4px solid var(--gov-blue);
+}
+
+.audit-kpi-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gov-navy);
+  font-family: var(--font-mono);
+}
+
+.audit-kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Data Table */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.gov-table th {
+  background: #f8fafc;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--gov-slate);
+  text-align: left;
+  border-bottom: 2px solid var(--border-card);
+}
+
+.gov-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.gov-table tr:hover td {
+  background: #f8fafc;
+}
